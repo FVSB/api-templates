@@ -1,0 +1,25 @@
+# Agent OS Standards Index
+
+api:
+  rest-conventions:
+    description: REST API patterns - CRUD endpoints, status codes, pagination, error responses
+
+architecture:
+  hexagonal-patterns:
+    description: Hexagonal architecture - domain/adapters separation, dependency injection, testing patterns
+
+database:
+  sql-patterns:
+    description: PostgreSQL with psycopg2 - raw SQL composition, filters, JSON fields, pagination
+
+global:
+  tech-stack:
+    description: Project tech stack - Python 3.12, FastAPI, PostgreSQL, Docker, AWS ECS
+
+python:
+  pydantic-models:
+    description: Pydantic DTO patterns - Field validation, type hints, serialization, naming conventions
+
+testing:
+  unit-test-patterns:
+    description: Unit testing - service mocking, controller tests, repository tests, fixtures

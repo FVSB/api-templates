@@ -1,0 +1,142 @@
+[project]
+name = "service_template"
+version = "0.1.0"
+description = "FastAPI microservice template with hexagonal architecture"
+requires-python = "~=3.12.0"
+readme = "README.md"
+dependencies = [
+    "dependency-injector>=4.48.1",
+    "fastapi[standard]>=0.115.0",
+    "httpx>=0.28.1",
+    "uvicorn>=0.34.3",
+    "pydantic>=2.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "poethepoet",
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+    "bandit>=1.8.0",
+]
+
+[tool.hatch.build.targets.sdist]
+include = ["src"]
+
+[tool.hatch.build.targets.wheel]
+include = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.poe]
+envfile = ".env"
+
+[tool.poe.tasks]
+startup = "python3 startup.py"
+check = ["pylint", "bandit"]
+ci-unit-test = ["install", "unit-test"]
+
+[tool.poe.tasks.install]
+help = "Installing project using the locked versions"
+cmd = "uv sync --frozen"
+
+[tool.poe.tasks.dev]
+help = "Installing project in local development environment (including dev dependencies)"
+cmd = "uv sync --frozen"
+
+[tool.poe.tasks.update]
+help = "Updating dependencies to uv.lock"
+cmd = "uv sync"
+
+[tool.poe.tasks.upgrade]
+help = "Upgrading dependencies (ignoring pinned versions)"
+cmd = "uv sync --upgrade"
+
+[tool.poe.tasks.bandit]
+help = "Find security issues!"
+cmd = "uv tool run bandit -r src"
+
+[tool.poe.tasks.ci-bandit]
+help = "Generate security report"
+cmd = "uv tool run bandit -r src -f json -o reports/bandit.json"
+
+[tool.poe.tasks.pylint]
+help = "Analyze your code!"
+cmd = "uv tool run ruff check --no-fix --exit-zero src/"
+
+[tool.poe.tasks.ci-pylint]
+help = "Generate pylint report"
+cmd = "uv tool run ruff check --no-fix --output-format pylint --output-file reports/pylint.txt --exit-zero src/"
+
+[tool.poe.tasks.unit-test]
+help = "Run unit testing!"
+cmd = "uv run pytest -s --cov-report xml:coverage.xml --cov-report term-missing --cov-report html --junitxml xunit-report.xml --cov src tests/unit"
+
+[tool.poe.tasks.test]
+sequence = ["unit-test"]
+
+[tool.poe.tasks.run]
+help = "Run the service locally"
+cmd = "uv run uvicorn src.main:app --host 127.0.0.1 --port 8080 --reload"
+
+[tool.poe.tasks.add]
+help = "Add new libraries to the module"
+cmd = "uv add "
+
+[tool.ruff]
+fix = true
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist",
+    "venv",
+    ".venv",
+    ".eggs",
+    "*.egg-info",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".nox",
+    "node_modules",
+]
+
+target-version = "py312"
+line-length = 120
+indent-width = 4
+
+lint.dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+lint.select = [
+    "A", "B", "C4", "C90", "DTZ", "E", "F", "I", "ISC", "N", "NPY",
+    "PGH", "PIE", "PLC", "PLE", "PLR", "PLW", "PT", "RET", "RUF",
+    "RSE", "SIM", "TID", "UP", "W", "YTT"
+]
+
+lint.ignore = [
+    "E501", "S307", "G010", "PGH003", "RET504", "S101", "ISC001"
+]
+
+lint.unfixable = ["F401", "F841"]
+
+src = ["src", "tests"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.pylint]
+max-args = 9

@@ -39,6 +39,23 @@ poe run
 
 ---
 
+## 🧰 Development Container
+
+This repository includes a ready-to-use Dev Container in `.devcontainer/`.
+
+1. Install the VS Code extension **Dev Containers**.
+2. Open the project in VS Code.
+3. Run **Dev Containers: Reopen in Container** from Command Palette.
+4. Wait for the post-create step to finish (`uv sync` with dev dependencies).
+
+After the container is ready:
+
+```bash
+poe run
+```
+
+The API will be available at http://localhost:8080/docs
+
 ## ✨ Features
 
 - ✅ **Hexagonal Architecture** (Ports & Adapters)

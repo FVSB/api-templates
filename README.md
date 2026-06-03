@@ -8,6 +8,10 @@ Use this template to quickly bootstrap new Python microservices with best practi
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-green.svg)](https://fastapi.tiangolo.com/)
 [![Hexagonal Architecture](https://img.shields.io/badge/architecture-hexagonal-orange.svg)](https://alistair.cockburn.us/hexagonal-architecture/)
 
+## Agent Workflow
+
+AI coding agents must start from [AGENTS.md](AGENTS.md). The template requires Codegraph-first exploration, Spec-Driven Development for non-trivial work, and standards registration through [docs/standards/index.yml](docs/standards/index.yml).
+
 ---
 
 ## 🚀 Quick Start (GitHub Template)

@@ -13,6 +13,8 @@ database:
     description: PostgreSQL with psycopg2 - raw SQL composition, filters, JSON fields, pagination
 
 global:
+  agent-workflow:
+    description: Agent workflow - mandatory Codegraph usage, Spec-Driven Development, and rule extension convention
   tech-stack:
     description: Project tech stack - Python 3.12, FastAPI, PostgreSQL, Docker, AWS ECS
 

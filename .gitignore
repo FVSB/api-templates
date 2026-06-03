@@ -66,3 +66,6 @@ bandit.json
 xunit-report.xml
 coverage-poetry.xml
 .ruff_cache
+
+# Local Codegraph index
+.codegraph/
